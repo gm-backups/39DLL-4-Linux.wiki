@@ -6,9 +6,7 @@ I wanted to share my own experience with setting up 39dll on android ndk, so may
 4. Now I'm not sure, but I believe you don't need to build this lib right now, because everytime you run this on android emulator, it will automatically build it. But anyway lets do this:
  **Start CMD**, and write without **(comments)**: 
 cd **(the path where you set up ndk, like this: C:\Android_SDK\ndk, if you see program ndk-build.cmd, that means you're in correct path :) )**ndk-build NDK_PROJECT_PATH=. NDK_APPLICATION_MK=**(the path where you downloaded source files of this lib, where Application.mk is located)**Application.mk
-
 The cmd command will look something like : cd C:\Android_SDK\ndk\ndk-build NDK_PROJECT_PATH=. NDK_APPLICATION_MK=C:\Users\Dainius\AndroidWorkspace\jni\Application.mk
-
 But I think this step is not necessary.
 
 5. next step. Open **eclipse(android sdk)**, set it up of course (add emulator and so on..)
@@ -20,21 +18,15 @@ Android.mk (you will need to change this)
 Application.mk (add from this library,you will need to change this)
 android-src (add from this library)
 39dll-4-android.cpp (just delete this.)
-
 How this file should look like:
 **Android.mk** :
-
-LOCAL_PATH := $(call my-dir)
-
+<LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 LOCAL_LDLIBS := -L$(SYSROOT)/usr/lib -llog 
 LOCAL_MODULE    := 39dll-4-android
-### Add all source file names to be included in lib separated by a whitespace
 LOCAL_SRC_FILES := android-src/main.cpp android-src/md5.cpp android-src/socket.cpp android-src/tools.cpp android-src/buffer.cpp android-src/list.cpp
 #INCLUDE_HEADERS        := sys/socket.h sys/types.h netinet/in.h arpa/inet.h netinet/tcp.h stdio.h stdlib.h string.h iostream sys/ioctl.h
-
-include $(BUILD_SHARED_LIBRARY)
-
+include $(BUILD_SHARED_LIBRARY)>
 **Application.mk** :
 APP_OPTIM        := release
 APP_ABI          := armeabi
@@ -46,7 +38,7 @@ APP_STL          := gnustl_static
 
 10. Now for starting using this lib, you will need to change something important:
 in jni/android-src folder, there is main.cpp file. You need to add this line at start:
-#include <jni.h>
+  include <jni.h>
 
 then you will see many **methods**:
 
